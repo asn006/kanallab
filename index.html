@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>KanalLab – amaliy mashgʻulotlar</title>
+<meta name="claude:search" content="Oʻzbekcha oʻquv ilovasi: kanallardagi gidrotexnika inshootlaridan foydalanish fani boʻyicha 15 ta amaliy mashgʻulot, hisob kalkulyatorlari (kanal sarfi, trapetsiya kesim, suv iste’mol grafigi, zatvor sarfi va bosimi) va test. Telefonga moslangan, yorugʻ va qorongʻi rejim.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f4f8fb;--card:#fff;--tx:#10222f;--mut:#5b6f7d;--ac:#0b7ea8;--ac2:#e0f2f9;--bd:#d5e2ea;--ok:#12805c;--bad:#c0392b;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1a22;--card:#14262f;--tx:#e6f1f6;--mut:#92a8b5;--ac:#4cc3ee;--ac2:#173544;--bd:#254351;--ok:#3ecf9b;--bad:#ff7b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1a22;--card:#14262f;--tx:#e6f1f6;--mut:#92a8b5;--ac:#4cc3ee;--ac2:#173544;--bd:#254351;--ok:#3ecf9b;--bad:#ff7b6b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:720px;margin-inline:auto;padding:0 14px 90px}
+header{padding:18px 0 8px}h1{margin:0;font-size:22px}header p{margin:2px 0 0;color:var(--mut);font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);max-width:720px;margin:auto}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:12px 4px;font:600 14px inherit;font-family:inherit}
+nav button.on{color:var(--ac);box-shadow:inset 0 3px var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
+.les{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ac2);color:var(--ac);display:grid;place-items:center;font-weight:700}
+.tag{display:inline-block;font-size:12px;background:var(--ac2);color:var(--ac);padding:1px 8px;border-radius:99px;margin-top:4px}
+label{display:block;font-size:13px;color:var(--mut);margin-top:10px}
+input,select{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font-size:16px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.res{margin-top:12px;padding:12px;border-radius:12px;background:var(--ac2)}
+.res b{color:var(--ac)}.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.sc{overflow-x:auto}svg{max-width:100%;height:auto}
+button.p{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:600 15px inherit;font-family:inherit;margin-top:12px}
+.opt{display:block;width:100%;text-align:left;margin-top:8px;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+.opt.c{border-color:var(--ok);background:var(--ac2)}.opt.w{border-color:var(--bad)}
+.back{color:var(--ac);background:none;border:0;font:600 15px inherit;font-family:inherit;padding:8px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--bd);padding:6px 4px;text-align:left}
+td input{padding:6px}
+</style>
+</head>
+<body>
+<header><h1>💧 KanalLab</h1><p>«Kanallardagi gidrotexnika inshootlaridan foydalanish» · amaliy mashgʻulotlar</p></header>
+<main id="m"></main>
+<nav><button data-t="les" class="on">Darslar</button><button data-t="calc">Hisob</button><button data-t="test">Test</button></nav>
+<script>
+const L=[
+["Kanal qismining ish rejimi hisobi","Jadallashgan va minimal suv sarfini, trapetsiya kesimni hisoblash.","A"],
+["Inshootlarni bexatar ishlatish qoidalari","Kanaldagi gidrotexnika inshootlaridan xavfsiz foydalanish qoidalari.",""],
+["Yassi gʻildirakli zatvor yuklanishlari","Zatvorni koʻtarish, tushirish va ushlash uchun kerakli kuchlar.","E"],
+["Segmentli zatvor yuklanishlari","Segmentli zatvorni koʻtarish, tushirish va ushlash kuchlari.","E"],
+["Zatvor ochilish balandligi (suv taʼminoti grafigi)","Sugʻorish maydoni va gidromodul boʻyicha suv sarfini aniqlash.","C"],
+["Sarf va zatvor ochilishi grafigi","Trapetsiya kanalda Q = f(h) funksional bogʻlanishni qurish.","B"],
+["Yassi metall zatvorlar konstruksiyalari","Zatvorlarning tuzilishi va turlari.",""],
+["Yassi zatvorlarning gidravlik hisobi","Ochiq rostlash inshooti sarfi: Q = m·δ·σn·ε·b·n·√(2g)·H₀^1,5.","D"],
+["Zatvorlarni manyovrlash, yuvilishni kuzatish","Pastki byefda yuvilishni kuzatish va zatvorni boshqarish.",""],
+["Tindirgichlarning gidravlik rejimi","Tindirgich rejimini yaxshilash choralari bilan tanishish.",""],
+["Segmentli zatvordan foydalanish qoidalari","Segmentli zatvorni ekspluatatsiya qilish.",""],
+["Zatvor-avtomat (suv sathini boshqaruvchi) hisobi","Suv sathini boshqaruvchi gidravlik zatvor-avtomat hisobi.",""],
+["Suv sathi zatvor-avtomatidan foydalanish","Zatvor-avtomatdan foydalanish qoidalari.",""],
+["Suv sarfini boshqaruvchi zatvor-avtomat hisobi","Chiqaruvchi inshoot uchun sarf boshqaruvchi zatvor-avtomat.",""],
+["Suv sarfini boshqaruvchi zatvor-avtomat (davomi)","Hisobning davomi va nazorat savollari.",""]];
+const f=(x,d=3)=>isFinite(x)?(+x).toFixed(d):"–";
+const pts=(a)=>a.map(p=>p.join(",")).join(" ");
+function line(P,x0,y0,mark,xl,yl){const W=320,H=190,xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),mx=Math.max(...xs),my=Math.max(...ys),X=v=>36+v/mx*(W-48),Y=v=>H-26-v/my*(H-42);
+return `<div class="sc"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="grafik"><path d="M36 10V${H-26}H${W-8}" fill="none" stroke="var(--mut)"/><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="${pts(P.map(p=>[X(p[0]),Y(p[1])]))}"/>${mark?`<circle cx="${X(mark[0])}" cy="${Y(mark[1])}" r="5" fill="var(--bad)"/>`:""}<text x="${W/2}" y="${H-6}" fill="var(--mut)" font-size="11" text-anchor="middle">${xl}</text><text x="4" y="14" fill="var(--mut)" font-size="11">${yl}</text></svg></div>`}
+function bars(v,lab){const W=320,H=170,m=Math.max(...v,1e-9),w=(W-30)/v.length;
+return `<div class="sc"><svg viewBox="0 0 ${W} ${H}"><path d="M24 8V${H-24}H${W-4}" fill="none" stroke="var(--mut)"/>${v.map((x,i)=>{const h=x/m*(H-46);return `<rect x="${30+i*w}" y="${H-24-h}" width="${w-8}" height="${h}" rx="4" fill="var(--ac)"/><text x="${30+i*w+(w-8)/2}" y="${H-28-h}" font-size="11" fill="var(--tx)" text-anchor="middle">${f(x,2)}</text><text x="${30+i*w+(w-8)/2}" y="${H-8}" font-size="11" fill="var(--mut)" text-anchor="middle">${lab[i]}</text>`}).join("")}</svg></div>`}
+const Qh=(h,b,m,n,i)=>{const w=(b+m*h)*h,x=b+2*h*Math.sqrt(m*m+1),R=w/x;return w*Math.pow(R,1/6)/n*Math.sqrt(R*i)};
+function solveH(Q,b,m,n,i){let lo=1e-4,hi=60;if(Qh(hi,b,m,n,i)<Q)return NaN;for(let k=0;k<80;k++){const h=(lo+hi)/2;Qh(h,b,m,n,i)<Q?lo=h:hi=h}return (lo+hi)/2}
+const C={
+A:{t:"Kanal sarflari (1-mashgʻulot)",s:"Qf = kf·Qnor; Qmin = 0,4·Qf",F:[["q","Normal sarf Qnor, m³/s",5]],run:v=>{const q=v.q,k=q<=10?1.15:q<=50?1.1:1.05,qf=k*q;return `kf = <b>${k}</b> (1.1-jadval)<br>Jadallashgan sarf Qf = <b>${f(qf)}</b> m³/s<br>Minimal sarf Qmin = <b>${f(.4*qf)}</b> m³/s`}},
+B:{t:"Trapetsiya kanal (6-mashgʻulot)",s:"ω=(b+m·h)·h; χ=b+2h√(m²+1); R=ω/χ; C=R^(1/6)/n; Q=ω·C·√(R·i)",F:[["b","Tub kengligi b, m",2],["m","Qiyalik koeffitsienti m",1.5],["n","Pardozlik n",.025],["i","Nishablik i",.0003],["q","Normal sarf Qnor, m³/s",5]],run:v=>{const k=v.q<=10?1.15:v.q<=50?1.1:1.05,qf=k*v.q,h=solveH(v.q,v.b,v.m,v.n,v.i),hf=solveH(qf,v.b,v.m,v.n,v.i);if(!isFinite(h))return "Hisob mumkin emas: nishablikni yoki b ni oshiring.";const w=(v.b+v.m*h)*h,x=v.b+2*h*Math.sqrt(v.m*v.m+1),P=[];for(let j=1;j<=40;j++){const hh=hf*1.3*j/40;P.push([Qh(hh,v.b,v.m,v.n,v.i),hh])}
+return `Normal chuqurlik h = <b>${f(h)}</b> m; ω = ${f(w)} m²; χ = ${f(x)} m; R = ${f(w/x)} m; v = <b>${f(v.q/w)}</b> m/s<br>Qf = ${f(qf)} m³/s → hf = <b>${f(hf)}</b> m${line(P,0,0,[qf,hf],"Q, m³/s","h, m")}`}},
+C:{t:"Suv iste’mol grafigi (5-mashgʻulot)",s:"Qi = Ω·y.f.k.·qi/1000; brutto = Qi/FIK",F:[["o","Sugʻorish maydoni Ω, ga",500],["y","Yerdan foydalanish koeff.",.9],["e","Sugʻorish tizimi FIK",.8],["q1","q₁ (01.05–05.06, 36 kun), l/s·ga",.45],["q2","q₂ (06.06–25.06, 20 kun)",.62],["q3","q₃ (26.06–10.07, 15 kun)",.78],["q4","q₄ (11.07–31.07, 21 kun)",.7],["q5","q₅ (01.08–31.08, 31 kun)",.5]],run:v=>{const Q=[1,2,3,4,5].map(i=>v.o*v.y*v["q"+i]/1000),B=Q.map(x=>x/v.e);return `Sof sarflar: ${Q.map(x=>f(x,2)).join("; ")} m³/s<br>FIKni hisobga olib: <b>${B.map(x=>f(x,2)).join("; ")}</b> m³/s${bars(B,["1","2","3","4","5"])}<small>Gidromodul qiymatlari — namuna; oʻz variantingizni kiriting.</small>`}},
+D:{t:"Zatvor sarfi (8-mashgʻulot)",s:"Q = m·δ·σn·ε·b·n·√(2g)·H₀^1,5 > Qt.k",F:[["m","Sarf koeffitsienti m",.36],["d","δ",1],["s","σn (bosim koeff.)",1],["e","ε (siqilish)",.95],["b","Oraliq kengligi b, m",1.5],["n","Oraliqlar soni n",2],["H","Napor H₀, m",1.2],["Q","Talab Qt.k, m³/s",3]],run:v=>{const q=v.m*v.d*v.s*v.e*v.b*v.n*Math.sqrt(19.62)*Math.pow(v.H,1.5);return `Q = <b>${f(q)}</b> m³/s<br>${q>v.Q?`<span class="ok">Q > Qt.k — shart bajarildi ✓</span>`:`<span class="bad">Q ≤ Qt.k — oraliq yetarli emas ✗</span>`}`}},
+E:{t:"Zatvorga gidrostatik bosim (3–4)",s:"P = γ·b·H²/2 (γ = 9,81 kN/m³)",F:[["b","Zatvor kengligi b, m",2],["H","Suv chuqurligi H, m",2.5],["k","Ishqalanish koeff. (silliq. µ)",.1]],run:v=>{const P=9.81*v.b*v.H*v.H/2;return `Gidrostatik bosim P = <b>${f(P,2)}</b> kN<br>Ishqalanish kuchi T ≈ μ·P = <b>${f(v.k*P,2)}</b> kN<small><br>Qoʻshimcha zatvor ogʻirligi va filtratsiya bosimini darslikdagi formulalar boʻyicha qoʻshing.</small>`}}};
+const Q=[["Jadallashgan sarf qaysi formula bilan topiladi?",["Qf = kf·Qnor","Qf = 0,4·Qnor","Qf = Qnor/kf"],0],["Minimal sarf Qmin nimaga teng?",["0,2·Qf","0,4·Qf","1,15·Qf"],1],["Qnor = 10…50 m³/s boʻlsa, kf = ?",["1,15","1,1","1,05"],1],["Normal sarf boʻyicha nima aniqlanadi?",["Damba balandligi","Kanalning gidravlik elementlari","Faqat loyqa yigʻilishi"],1],["Suv oʻtkazish usuliga koʻra kanallar:",["Oʻzi oqar va mashinali","Faqat nasosli","Faqat kema oʻtkazuvchi"],0],["Trapetsiya kesimda χ = ?",["b + 2h·√(m²+1)","(b + m·h)·h","ω/R"],0]];
+const m=document.getElementById("m");let tab="les",qi=0,sc=0;
+function lesList(){m.innerHTML=L.map((l,i)=>`<div class="card les" data-i="${i}"><div class="num">${i+1}</div><div><b>${l[0]}</b><br><span style="color:var(--mut);font-size:14px">${l[1]}</span>${l[2]?`<br><span class="tag">🧮 kalkulyator bor</span>`:""}</div></div>`).join("");
+m.querySelectorAll(".les").forEach(e=>e.onclick=()=>{const l=L[e.dataset.i];m.innerHTML=`<button class="back">← Darslar</button><div class="card"><h2 style="margin:0 0 6px">${+e.dataset.i+1}-amaliy mashgʻulot</h2><b>${l[0]}</b><p>${l[1]}</p>${l[2]?`<button class="p" id="go">Kalkulyatorni ochish</button>`:""}</div>`;m.querySelector(".back").onclick=lesList;const g=m.querySelector("#go");if(g)g.onclick=()=>calc(l[2])})}
+function calc(k){if(!k){m.innerHTML=Object.keys(C).map(x=>`<div class="card les" data-k="${x}"><div class="num">🧮</div><div><b>${C[x].t}</b><br><span style="color:var(--mut);font-size:14px">${C[x].s}</span></div></div>`).join("");m.querySelectorAll(".les").forEach(e=>e.onclick=()=>calc(e.dataset.k));return}
+const c=C[k];m.innerHTML=`<button class="back">← Hisoblar</button><div class="card"><h2 style="margin:0">${c.t}</h2><small style="color:var(--mut)">${c.s}</small><div class="g">${c.F.map(x=>`<div><label>${x[1]}</label><input id="f_${x[0]}" type="number" step="any" inputmode="decimal" value="${x[2]}"></div>`).join("")}</div><div class="res" id="out"></div></div>`;
+m.querySelector(".back").onclick=()=>calc();const go=()=>{const v={};c.F.forEach(x=>v[x[0]]=parseFloat(document.getElementById("f_"+x[0]).value));document.getElementById("out").innerHTML=c.run(v)};m.querySelectorAll("input").forEach(i=>i.oninput=go);go()}
+function test(){if(qi>=Q.length){m.innerHTML=`<div class="card"><h2>Natija: ${sc} / ${Q.length}</h2><p>${sc>=5?"Ajoyib!":sc>=3?"Yaxshi, yana bir urinib koʻring.":"Darslarni qayta koʻrib chiqing."}</p><button class="p" id="r">Qayta boshlash</button></div>`;document.getElementById("r").onclick=()=>{qi=0;sc=0;test()};return}
+const q=Q[qi];m.innerHTML=`<div class="card"><small>${qi+1} / ${Q.length}</small><h3 style="margin:4px 0">${q[0]}</h3>${q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")}</div>`;
+m.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===q[2])sc++;m.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(j===q[2])x.classList.add("c");else if(j===i)x.classList.add("w")});m.insertAdjacentHTML("beforeend",`<button class="p" id="nx">Keyingisi →</button>`);document.getElementById("nx").onclick=()=>{qi++;test()}})}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));tab=b.dataset.t;window.scrollTo(0,0);tab=="les"?lesList():tab=="calc"?calc():test()});
+lesList();
+</script>
+</body>
+</html>
